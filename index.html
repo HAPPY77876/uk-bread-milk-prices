@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UK bread and milk cost nearly a third more than in 2019 | Punch</title>
+  <meta name="description" content="A wholemeal loaf and a pint of milk cost £1.52 in January 2019 and £1.99 in January 2025. Four charts on food prices and what UK families bring home.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!--
+    Traduction : le texte anglais est écrit directement dans la page. Les éléments portant data-i18n="clé"
+    sont remplacés par leur version française (js/i18n.js) quand on clique sur FR.
+    data-money / data-pct : montants et pourcentages mis au format de la langue (1.52 -> £1.52 ou 1,52 £).
+  -->
+  <a class="skip-link" href="#intro" data-i18n="n.skip">Skip to the article</a>
+
+  <!-- ===== Bandeau du journal ===== -->
+  <header class="masthead">
+    <p class="masthead-notice" data-i18n="n.notice">Personal data-journalism project by DAGBA Happy — independent, not affiliated with Punch</p>
+    <div class="masthead-top">
+      <p class="masthead-crumb" data-i18n="n.crumb">Punch / Business / Data story</p>
+      <a class="wordmark" href="#top" aria-label="Punch" data-i18n-aria="n.logo">Punch</a>
+      <div class="masthead-right">
+        <p class="masthead-region" data-i18n="n.region">United Kingdom — 2019/2026</p>
+        <div class="lang-switch segmented" role="group" aria-label="Language" data-i18n-aria="n.lang">
+          <button type="button" data-lang="en" lang="en" aria-pressed="true" aria-label="English">EN</button>
+          <button type="button" data-lang="fr" lang="fr" aria-pressed="false" aria-label="Français">FR</button>
+        </div>
+      </div>
+    </div>
+    <nav class="masthead-nav" aria-label="Sections of the newspaper" data-i18n-aria="n.nav">
+      <ul>
+        <li><a href="#top" data-i18n="n.news">News</a></li>
+        <li><a href="#top" data-i18n="n.metro">Metro Plus</a></li>
+        <li><a href="#top" data-i18n="n.invest">Investigations</a></li>
+        <li><a href="#top" data-i18n="n.politics">Politics</a></li>
+        <li><a href="#top" aria-current="page" data-i18n="n.business">Business</a></li>
+        <li><a href="#top" data-i18n="n.sports">Sports</a></li>
+        <li><a href="#top" data-i18n="n.ent">Entertainment</a></li>
+        <li><a href="#top" data-i18n="n.opinion">Opinion</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="top" class="page">
+
+    <!-- ===== En-tête de l'article ===== -->
+    <header class="article-head">
+      <h1 data-i18n="h1">UK bread and milk cost nearly <span class="accent">a third more</span> than in 2019</h1>
+      <p class="standfirst" data-i18n="standfirst">A wholemeal loaf and a pint of milk: £1.52 in January 2019, £1.99 in January 2025 (ONS)</p>
+      <p class="byline"><span class="byline-author" data-i18n="by">By DAGBA Happy</span><span class="byline-sep" aria-hidden="true">/</span><time datetime="2026-11-26" data-i18n="date">November 26, 2026</time></p>
+
+      <figure class="hero">
+        <img src="img/hero.jpg" width="1600" height="1200" alt="A glass bottle of milk next to a rustic loaf of bread on a blue patterned cloth, with an apple, a piece of cheese and an egg at the edges" data-i18n-alt="hero.alt">
+        <figcaption data-i18n="hero.cap">Photo: <a href="https://unsplash.com/photos/1kDKct0-Wgo" target="_blank" rel="noopener">Gorrin Bel</a> / <a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash</a></figcaption>
+      </figure>
+    </header>
+
+    <article class="article">
+
+      <!-- ===== Introduction ===== -->
+      <section id="intro" aria-label="Introduction" data-i18n-aria="intro.aria">
+        <div class="price-strip">
+          <p class="eyebrow" data-i18n="strip.eyebrow">Same breakfast. A different bill.</p>
+          <div class="price-figures">
+            <p class="price-figure"><strong data-money="1.52">£1.52</strong><span data-i18n="strip.jan19">Jan 2019</span></p>
+            <p class="price-arrow" aria-hidden="true">→</p>
+            <p class="price-figure"><strong data-money="1.99">£1.99</strong><span data-i18n="strip.jan25">Jan 2025</span></p>
+            <p class="price-figure price-figure--up"><strong data-money="0.47" data-sign="+">+£0.47</strong><span data-i18n="strip.up">Two-item price increase</span></p>
+          </div>
+        </div>
+
+        <div class="prose">
+          <p class="lead" data-i18n="p.lead">In January 2019, £1.52 was enough to buy a wholemeal loaf and a pint of milk in the United Kingdom. By January 2025, the two items cost £1.99. At the checkout, shoppers had to pay 47 pence more for the exact same breakfast, according to the Office for National Statistics.</p>
+          <p data-i18n="p.nigerians">For Nigerians with family members living in the UK, the price of bread tells only part of the story. What are households actually bringing home from the supermarket? According to UK government data, households bought an average of 439 grams of bread per person per week in the year ending March 2025, down from 465 grams three years earlier (−5.6%). Fish purchases also fell from 135g to 125g per person per week (−7.7%), while meat purchases rose from 854g to 880g (+3.1%) over the same period.</p>
+        </div>
+      </section>
+
+      <!-- ===== Graphe 1 : inflation (Chart.js, niveau 2) ===== -->
+      <section id="inflation" aria-labelledby="inflation-heading">
+        <div class="prose">
+          <h2 id="inflation-heading" data-i18n="h2.climb">How the grocery bill climbed</h2>
+          <p data-i18n="p.climb1">In 2020, lockdown closures forced people to buy groceries to prepare meals they would normally have eaten at school, work, or cafés. The steepest price surge came later. In March 2023, a year after Russia’s full-scale invasion of Ukraine, UK food and non-alcoholic drink prices jumped by 19.1% year-on-year. A shopping basket that cost £50 a year earlier would have cost around £59.55 if it had followed the national average increase.</p>
+          <p data-i18n="p.climb2">By October 2026, annual food inflation had eased back to 0.9%. At the till, shoppers were still paying slightly more than a year earlier, on top of all the previous price hikes already absorbed. The chart below tracks every month since 2019: pick a period or switch to the price index to see the full picture.</p>
+        </div>
+
+        <figure class="chart">
+          <figcaption class="chart-head">
+            <div>
+              <h3 data-i18n="c1.title">The price surge</h3>
+              <p class="subtitle" data-i18n="c1.sub">UK food &amp; non-alcoholic drink inflation</p>
+            </div>
+            <p class="chart-period" data-i18n="c1.period">Jan 2019 — Oct 2026</p>
+          </figcaption>
+
+          <div class="callouts">
+            <p><strong data-pct="19.1">19.1%</strong><span data-i18n="c1.peak">Mar 2023 / peak</span></p>
+            <p><strong data-pct="0.9">0.9%</strong><span data-i18n="c1.latest">Oct 2026 / latest</span></p>
+          </div>
+
+          <!-- Contrôles extérieurs au graphique (niveau 2) -->
+          <div class="controls">
+            <div class="control">
+              <span class="control-label" id="period-label" data-i18n="ctl.period">Period</span>
+              <div class="period-buttons segmented" role="group" aria-labelledby="period-label">
+                <button type="button" data-from="all" aria-pressed="true" data-i18n="ctl.all">All</button>
+                <button type="button" data-from="2019" data-to="2019" aria-pressed="false">2019</button>
+                <button type="button" data-from="2020" data-to="2020" aria-pressed="false">2020</button>
+                <button type="button" data-from="2021" data-to="2021" aria-pressed="false">2021</button>
+                <button type="button" data-from="2022" data-to="2022" aria-pressed="false">2022</button>
+                <button type="button" data-from="2023" data-to="2023" aria-pressed="false">2023</button>
+                <button type="button" data-from="2024" data-to="2024" aria-pressed="false">2024</button>
+                <button type="button" data-from="2025" data-to="2025" aria-pressed="false">2025</button>
+                <button type="button" data-from="2026" data-to="2026" aria-pressed="false">2026</button>
+              </div>
+            </div>
+            <fieldset class="control">
+              <legend class="control-label" data-i18n="ctl.show">Show</legend>
+              <div class="segmented">
+                <label><input type="radio" name="series" value="change" checked><span data-i18n="ctl.change">Annual change (%)</span></label>
+                <label><input type="radio" name="series" value="index"><span data-i18n="ctl.index">Price index</span></label>
+              </div>
+            </fieldset>
+          </div>
+
+          <div class="chart-wrap">
+            <canvas id="inflation-chart" role="img" aria-label="Line chart of UK annual food inflation"></canvas>
+          </div>
+          <p id="point-detail" class="point-detail" aria-live="polite">Click a point on the line to see its value.</p>
+          <div class="control control--events">
+            <span class="control-label" id="events-label" data-i18n="ctl.moments">Key moments</span>
+            <div id="event-buttons" class="chip-row" role="group" aria-labelledby="events-label"></div>
+          </div>
+
+          <p class="source" data-i18n="c1.source">Source: Office for National Statistics, <a href="https://www.ons.gov.uk/economy/inflationandpriceindices/datasets/consumerpriceinflation" target="_blank" rel="noopener">Consumer Price Inflation</a>, October 2026 (Table 38, CPI index for food and non-alcoholic beverages). The ONS flags these figures as being for analytical purposes only.</p>
+        </figure>
+      </section>
+
+      <!-- ===== Graphe 2 : tickets de caisse (HTML/CSS, visuel fixe repris dans le carrousel) ===== -->
+      <section id="receipt" aria-labelledby="receipt-heading">
+        <div class="prose">
+          <h2 id="receipt-heading" data-i18n="h2.receipt">What changed on the receipt</h2>
+          <p data-i18n="p.receipt">Milk prices rose faster than bread prices. A pint of pasteurised milk climbed from 44 pence in January 2019 to 70 pence in March 2023. By January 2025, it had edged down to 65 pence—still nearly 48% higher than in January 2019. Over the same six-year period, an 800g sliced wholemeal loaf rose from £1.08 to £1.34, an increase of 24%. Switch between the two receipts and a bar chart below to see what that breakfast cost in January 2019 and January 2025.</p>
+        </div>
+
+        <div class="split">
+          <div class="prices">
+            <!-- Interrupteur : tickets de caisse (illustration) ou graphique en barres (même données) -->
+            <div class="control prices-control">
+              <span class="control-label" id="view-label" data-i18n="ctl.view">View</span>
+              <div class="segmented" role="group" aria-labelledby="view-label">
+                <button type="button" data-view="receipts" aria-pressed="true" data-i18n="v.receipts">Receipts</button>
+                <button type="button" data-view="chart" aria-pressed="false" data-i18n="v.chart">Chart</button>
+              </div>
+            </div>
+
+          <figure class="receipts" id="view-receipts">
+            <figcaption class="visually-hidden" data-i18n="c2.sr">Chart 2: two shopping receipts, January 2019 and January 2025, showing a pint of milk, an 800g wholemeal loaf and the total. The total rises by 47 pence.</figcaption>
+
+            <div class="receipt" role="group" aria-label="Receipt, January 2019" data-i18n-aria="c2.aria19">
+              <p class="receipt-title">UK Essentials</p>
+              <p class="receipt-date" data-i18n="t.date19">January 2019</p>
+              <dl class="receipt-lines">
+                <div><dt data-i18n="t.milk">1 pint pasteurised milk</dt><dd data-money="0.44">£0.44</dd></div>
+                <div><dt data-i18n="t.bread">800g sliced wholemeal loaf</dt><dd data-money="1.08">£1.08</dd></div>
+              </dl>
+              <p class="receipt-total"><span data-i18n="t.total">Total</span><span data-money="1.52">£1.52</span></p>
+              <p class="receipt-note" data-i18n="t.ons">ONS price comparison</p>
+              <div class="barcode" aria-hidden="true"></div>
+              <p class="receipt-note receipt-note--small" data-i18n="t.illus">Illustrative / not a till record</p>
+            </div>
+
+            <div class="receipt-delta">
+              <p class="receipt-delta-main" data-i18n="t.delta">+47p</p>
+              <p class="receipt-delta-pct" data-pct="30.9" data-sign="+">+30.9%</p>
+              <p class="receipt-delta-note" data-i18n="t.same">Same products. Higher price.</p>
+            </div>
+
+            <div class="receipt" role="group" aria-label="Receipt, January 2025" data-i18n-aria="c2.aria25">
+              <p class="receipt-title">UK Essentials</p>
+              <p class="receipt-date" data-i18n="t.date25">January 2025</p>
+              <dl class="receipt-lines">
+                <div><dt data-i18n="t.milk">1 pint pasteurised milk</dt><dd data-money="0.65">£0.65</dd></div>
+                <div><dt data-i18n="t.bread">800g sliced wholemeal loaf</dt><dd data-money="1.34">£1.34</dd></div>
+              </dl>
+              <p class="receipt-total"><span data-i18n="t.total">Total</span><span data-money="1.99">£1.99</span></p>
+              <p class="receipt-note" data-i18n="t.ons">ONS price comparison</p>
+              <div class="barcode" aria-hidden="true"></div>
+              <p class="receipt-note receipt-note--small" data-i18n="t.illus">Illustrative / not a till record</p>
+            </div>
+          </figure>
+
+          <figure class="chart chart--prices" id="view-chart" hidden>
+            <figcaption class="chart-head">
+              <div>
+                <h3 data-i18n="c2b.title">47p more for the same breakfast</h3>
+                <p class="subtitle" data-i18n="c2b.sub">Average UK price of a pint of milk and an 800g wholemeal loaf, January 2019 vs January 2025</p>
+              </div>
+            </figcaption>
+            <div id="prices" class="prices-chart" role="group" aria-label="Bar chart comparing the average price of milk, bread and both together in January 2019 and January 2025" data-i18n-aria="c2b.aria"></div>
+            <p class="chart-key" data-i18n="c2b.key">How to read: dark bars show January 2019, red bars January 2025; the percentage on the right is the rise between the two dates. The axis starts at zero.</p>
+          </figure>
+          </div>
+
+          <blockquote class="voice">
+            <span class="voice-mark" aria-hidden="true">“</span>
+            <p class="voice-quote" data-i18n="v1.q">In our local shop it is £1.95 for milk – you used to be able to get 2 for £2.</p>
+            <p class="voice-meta" data-i18n="v1.meta">Mother in Northern Ireland / June 2023 — Source: Women’s Regional Consortium</p>
+            <p class="voice-text" data-i18n="v1.text">For a mother in Northern Ireland, the daily price of milk hit hard. “In our local shop it is £1.95 for milk – you used to be able to get 2 for £2,” she said in a June 2023 study published by the Women’s Regional Consortium. With children at home, her family needed a carton of milk and a loaf of bread every single day.</p>
+          </blockquote>
+        </div>
+
+        <p class="source source--page" data-i18n="c2.source">Source: ONS, average prices of selected consumer items (series <a href="https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cznt/mm23" target="_blank" rel="noopener">CZNT</a> and <a href="https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/vkyu/mm23" target="_blank" rel="noopener">VKYU</a>).</p>
+      </section>
+
+      <!-- ===== Graphe 3 : carte (Leaflet + GSAP, niveaux 1 à 4) ===== -->
+      <section id="regional-spending" aria-labelledby="regional-heading">
+        <div class="prose">
+          <h2 id="regional-heading" data-i18n="h2.regional">How much do shoppers spend in London and Manchester?</h2>
+          <p data-i18n="p.regional1">How far does £35 go in a weekly grocery budget? In London in 2024/25, that was the exact average amount spent per person each week on household food and non-alcoholic drinks. In the North West—home to Manchester—weekly spending stood at £33.01. The South West topped London at £37.66, while the North East recorded £29.88. Across the UK as a whole, the national average was £33.63.</p>
+          <p data-i18n="p.regional2">Between the South West and the North East, the gap reaches £7.78 per week. These figures come from household food diaries and reflect both the items chosen, the quantities brought home, and the prices paid. On the map below, click any region to compare its spending with the UK average, or press “Show the gap” to see the South West and the North East side by side.</p>
+        </div>
+
+        <div class="split split--quote-first">
+          <blockquote class="voice">
+            <span class="voice-mark" aria-hidden="true">“</span>
+            <p class="voice-quote" data-i18n="v2.q">We want to save a bit of money by coming here.</p>
+            <p class="voice-meta" data-i18n="v2.meta">Vlad, 17 / Kingston, London / October 2022 — Source: The Independent</p>
+            <p class="voice-text" data-i18n="v2.text">In Kingston, south-west London, 17-year-old Ukrainian refugee Vlad and his mother, Tetiana, visited a local food bank every two or three weeks for part of their groceries. “We want to save a bit of money by coming here,” he told The Independent in October 2022. His family, including his younger primary-school brother, lived on £800 a month in Universal Credit.</p>
+          </blockquote>
+
+          <figure class="chart chart--map">
+            <figcaption class="chart-head">
+              <div>
+                <h3 id="map-title" data-i18n="c3.title">Regional spending</h3>
+                <p class="subtitle" data-i18n="c3.sub">Weekly food &amp; non-alcoholic drink spending per person</p>
+              </div>
+              <p class="chart-period">2024/25</p>
+            </figcaption>
+
+            <!-- Contrôles extérieurs à la carte (niveau 2) -->
+            <div class="controls">
+              <fieldset class="control">
+                <legend class="control-label" data-i18n="ctl.show">Show</legend>
+                <div class="segmented">
+                  <label><input type="radio" name="mode" value="spend" checked><span data-i18n="c3.spend">Weekly spend (£)</span></label>
+                  <label><input type="radio" name="mode" value="gap"><span data-i18n="c3.gap">Gap to UK average (£)</span></label>
+                </div>
+              </fieldset>
+              <div class="control">
+                <span class="control-label" id="zoom-label" data-i18n="c3.zoom">Zoom to</span>
+                <div class="region-buttons segmented" role="group" aria-labelledby="zoom-label">
+                  <button type="button" data-region="London" data-i18n="r.london">London</button>
+                  <button type="button" data-region="North_West" data-i18n="r.nw">North West</button>
+                  <button type="button" data-region="South_West" data-i18n="r.sw">South West</button>
+                  <button type="button" data-region="North_East" data-i18n="r.ne">North East</button>
+                  <button type="button" data-region="all" data-i18n="r.all">Whole UK</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bouton qui lance la séquence GSAP pilotant la carte Leaflet (niveau 4) -->
+            <div class="story">
+              <button type="button" id="story-btn" data-i18n="c3.story">&#9654; Show the gap</button>
+              <p class="gap-figure" aria-live="polite">
+                <span class="gap-number"><span class="cur cur-pre">£</span><span id="gap-counter">0.00</span><span class="cur cur-post">&nbsp;£</span></span>
+                <span class="gap-text" data-i18n="c3.gaptext">South West / North East gap: more per person each week in the South West</span>
+              </p>
+            </div>
+
+            <div class="map-layout">
+              <div>
+                <div id="map" role="region" aria-label="Map of average weekly food spending by UK region" data-i18n-aria="c3.maparia"></div>
+                <div id="legend" class="legend" aria-hidden="true"></div>
+              </div>
+
+              <!-- Fiche animée avec GSAP (niveau 3) : se remplit au clic sur une région -->
+              <aside id="region-card" class="card" aria-live="polite">
+                <p class="card-label" data-i18n="c3.sel">Selected region</p>
+                <h4 id="card-name">Click a region</h4>
+                <p class="card-figure"><span class="cur cur-pre">£</span><span id="card-value">–</span><span class="cur cur-post">&nbsp;£</span></p>
+                <p class="card-unit" data-i18n="c3.unit">per person, per week</p>
+                <p id="card-gap" class="card-gap">Click a region on the map to see how it compares with the UK average.</p>
+                <div class="bar" aria-hidden="true">
+                  <div id="card-bar" class="bar-fill"></div>
+                  <div id="card-avg" class="bar-avg" title="UK average"></div>
+                </div>
+                <p class="bar-note" data-i18n="c3.note">Bar: spending out of £40. Tick: UK average (£33.63).</p>
+              </aside>
+            </div>
+
+            <p class="source" data-i18n="c3.source">Source: DEFRA, <a href="https://www.gov.uk/government/statistical-data-sets/family-food-datasets" target="_blank" rel="noopener">Family Food Survey 2024/25</a>, files <a href="https://assets.publishing.service.gov.uk/media/6aa280975f6e942efe37f094/GORExp_17Sep26.ods" target="_blank" rel="noopener">GORExp</a> and <a href="https://assets.publishing.service.gov.uk/media/6aa280154e17456e2cdf52d6/UKExp_17Sep26.ods" target="_blank" rel="noopener">UKExp</a> (published 17 September 2026). Boundaries: ONS, Contains OS data.</p>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ===== Graphe 4 : haltères (HTML/CSS généré par dumbbell.js) ===== -->
+      <section id="basket" aria-labelledby="basket-heading">
+        <div class="prose">
+          <h2 id="basket-heading" data-i18n="h2.basket">What families bring home</h2>
+          <p data-i18n="p.basket">The income gap is clearly visible in the fruit bowl. In 2024/25, the lowest-income 10% of UK households bought an average of 862 grams of fresh and processed fruit per person per week. The highest-income 10% bought 1,147 grams—285 grams more. For meat and meat products, the trend reversed: the lowest-income group bought 939 grams per person, compared with 833 grams for the highest-income group. For bread, however, the gap remained narrow: the lowest-income households bought 350 grams per person per week, slightly lower than the 384 grams bought by the highest-income group. The chart below compares what the lowest- and highest-income households buy each week.</p>
+        </div>
+
+        <figure class="chart chart--dumbbell">
+          <figcaption class="chart-head">
+            <div>
+              <h3 data-i18n="c4.title">Household choices</h3>
+              <p class="subtitle" data-i18n="c4.sub">Grams per person per week</p>
+            </div>
+            <p class="chart-period">2024/25</p>
+          </figcaption>
+
+          <div id="dumbbell" class="dumbbell" role="group" aria-label="Dumbbell chart of fruit, meat and bread purchases by income group" data-i18n-aria="c4.aria">
+            <p>Loading the chart…</p>
+          </div>
+
+          <p class="source" data-i18n="c4.source">Source: DEFRA, <a href="https://www.gov.uk/government/statistical-data-sets/family-food-datasets" target="_blank" rel="noopener">Family Food 2024/25</a>, file <a href="https://assets.publishing.service.gov.uk/media/6a8ec164df4246cf45e4651b/Cons_EID_202425_17Sep26.csv" target="_blank" rel="noopener">Cons_EID_202425</a> (equivalised income deciles 1 and 10).</p>
+        </figure>
+
+        <blockquote class="voice voice--below">
+          <span class="voice-mark" aria-hidden="true">“</span>
+          <p class="voice-quote" data-i18n="v3.q">I try to eat as much variety of fruit as possible with my son.</p>
+          <p class="voice-meta" data-i18n="v3.meta">Oluwatosin / Northern England / December 2023 — Source: The Guardian / pseudonym</p>
+          <p class="voice-text" data-i18n="v3.text">For Oluwatosin, a mother living in northern England, fruit held a special place in her weekly shop. In a food diary published under a pseudonym by The Guardian in December 2023, she described shopping for herself and her seven-year-old son on around £60 a week. On a Sunday morning, she served tuna mayonnaise on toast with grapes and other fruit. “I try to eat as much variety of fruit as possible with my son,” she wrote.</p>
+        </blockquote>
+
+        <div class="prose">
+          <p data-i18n="p.final">How much financial breathing room did families have left when bread or milk prices rose? In 2024/25, out of every £100 spent by the lowest-income 20% of households, £15.20 went toward household food and non-alcoholic drinks, compared with a UK average of £10.90. For lower-income families, paying an extra 47 pence at breakfast directly ate into a budget already heavily stretched by basic groceries.</p>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <!-- ===== Pied de page ===== -->
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-cols">
+        <section aria-labelledby="footer-sources">
+          <h2 id="footer-sources" class="footer-title" data-i18n="f.sources">Sources &amp; methodology</h2>
+          <ol class="footer-list footer-list--numbered">
+            <li><span class="footer-num">01</span><span data-i18n="f.ons"><strong><a href="https://www.ons.gov.uk/economy/inflationandpriceindices" target="_blank" rel="noopener">Office for National Statistics</a></strong><br>Food inflation &amp; individual item prices</span></li>
+            <li><span class="footer-num">02</span><span data-i18n="f.gov"><strong><a href="https://www.gov.uk/government/statistical-data-sets/family-food-datasets" target="_blank" rel="noopener">GOV.UK / DEFRA, 2024–25</a></strong><br>Household spending &amp; food purchases</span></li>
+            <li><span class="footer-num">03</span><span data-i18n="f.fam"><strong><a href="https://www.gov.uk/government/statistics/family-food-fye-2025/family-food-fye-2025" target="_blank" rel="noopener">GOV.UK / Family Food FYE 2025</a></strong><br>Share of household spending on food, by income</span></li>
+            <li><span class="footer-num">04</span><span data-i18n="f.dates"><strong>UK Government</strong><br><a href="https://www.gov.uk/government/speeches/pm-address-to-the-nation-on-coronavirus-23-march-2020" target="_blank" rel="noopener">Prime Minister’s statement, 23 March 2020</a> · <a href="https://www.gov.uk/government/speeches/pm-statement-to-the-house-of-commons-on-ukraine-24-february-2022" target="_blank" rel="noopener">Prime Minister’s statement on Ukraine, 24 February 2022</a></span></li>
+          </ol>
+        </section>
+        <section aria-labelledby="footer-reading">
+          <h2 id="footer-reading" class="footer-title" data-i18n="f.reading">Further reading / source material</h2>
+          <ul class="footer-list">
+            <li data-i18n="f.r1"><a href="https://www.womensregionalconsortiumni.org.uk/wp-content/uploads/2023/06/Quotes-from-Focus-Group-Research-on-Womens-Experiences-of-the-Cost-of-Living-Crisis.pdf" target="_blank" rel="noopener">Women’s Regional Consortium</a> / June 2023</li>
+            <li data-i18n="f.r2">The Independent / October 2022</li>
+            <li data-i18n="f.r3">The Guardian / December 2023</li>
+          </ul>
+        </section>
+      </div>
+
+      <div class="footer-bottom">
+        <div>
+          <p class="wordmark wordmark--light">Punch</p>
+          <p class="footer-note" data-i18n="f.note">A personal data-journalism project by DAGBA Happy, written in the style of a Punch economy feature. An independent editorial concept, not published by or affiliated with Punch.</p>
+        </div>
+        <a class="back-top" href="#top" data-i18n="f.top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <!-- i18n.js en premier : les autres scripts lui demandent les textes et les formats de nombres -->
+  <script src="js/i18n.js"></script>
+  <!-- animations.js avant map.js : il ne définit que des fonctions, appelées ensuite par map.js -->
+  <script src="js/animations.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/inflation.js"></script>
+  <script src="js/dumbbell.js"></script>
+  <script src="js/prices.js"></script>
+</body>
+</html>

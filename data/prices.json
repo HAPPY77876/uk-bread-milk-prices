@@ -1,0 +1,9 @@
+{
+  "source": "ONS, average prices of selected consumer items: series CZNT (pasteurised milk, per pint) and VKYU (large wholemeal loaf, sliced, 800g)",
+  "unit": "pence",
+  "dates": { "from": "January 2019", "to": "January 2025" },
+  "items": [
+    { "id": "milk",  "series": "CZNT", "from": 44,  "to": 65 },
+    { "id": "bread", "series": "VKYU", "from": 108, "to": 134 }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "ukAverage": 33.63,
+  "regions": {
+    "North_East": 29.88,
+    "North_West": 33.01,
+    "Yorks_&_Humber": 31.87,
+    "East_Midlands": 31.03,
+    "West_Midlands": 29.88,
+    "East": 34.95,
+    "London": 35.00,
+    "South_East": 34.76,
+    "South_West": 37.66,
+    "Wales": 29.97,
+    "Scotland": 34.91,
+    "Northern_Ireland": 36.99
+  }
+}

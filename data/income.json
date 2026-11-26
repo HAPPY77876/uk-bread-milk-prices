@@ -1,0 +1,16 @@
+{
+  "source": "DEFRA, Family Food 2024/25 (Cons_EID_202425, published 17 September 2026). Equivalised income deciles: 1 = lowest-income 10% of households, 10 = highest-income 10%.",
+  "year": "2024/25",
+  "unit": "g per person per week",
+  "groups": {
+    "low": "Lowest-income 10%",
+    "high": "Highest-income 10%",
+    "lowShort": "Lower-income",
+    "highShort": "Higher-income"
+  },
+  "items": [
+    { "id": "fruit", "label": "Fruit", "code": "cat810", "low": 861.797957680984, "high": 1147.07085998555 },
+    { "id": "meat", "label": "Meat", "code": "cat610", "low": 938.826659104583, "high": 833.43381341661 },
+    { "id": "bread", "label": "Bread", "code": "251263", "low": 350.338764527965, "high": 384.472621048727 }
+  ]
+}
