@@ -93,9 +93,9 @@
     "h2.regional": "Combien dépense-t-on à Londres et à Manchester ?",
     "p.regional1": "Que représentent 35 £ dans un budget de courses ? À Londres, en 2024/25, c’était exactement la somme dépensée en moyenne chaque semaine par personne en aliments et boissons sans alcool destinés à la maison. Dans le Nord-Ouest, la région de Manchester, la dépense s’élevait à 33,01 £. Le Sud-Ouest dépassait Londres avec 37,66 £, tandis que le Nord-Est affichait 29,88 £. En tout, la moyenne britannique était de 33,63 £.",
     "p.regional2": "Entre le Sud-Ouest et le Nord-Est, l’écart atteint 7,78 £ par semaine. Ces montants proviennent des carnets de courses tenus par les ménages. Ils reflètent à la fois les aliments choisis, les quantités rapportées à la maison et les prix payés. Sur la carte ci-dessous, cliquez sur une région pour comparer ses dépenses à la moyenne britannique, ou appuyez sur « Montrer l’écart » pour voir le Sud-Ouest et le Nord-Est côte à côte.",
-    "v2.q": "On veut économiser un peu en venant ici.",
+    "v2.q": "Les prix de la nourriture ici sont presque deux fois plus élevés qu’en Ukraine, alors on veut économiser un peu en venant ici.",
     "v2.meta": "Vlad, 17 ans / Kingston, Londres / octobre 2022 — Source : The Independent",
-    "v2.text": "À Kingston, dans le sud-ouest de Londres, Vlad, un Ukrainien de 17 ans, et sa mère Tetiana se rendaient toutes les deux ou trois semaines à la banque alimentaire pour faire une partie de leurs courses. « On veut économiser un peu en venant ici », expliquait-il à The Independent en octobre 2022. Sa famille, dont son petit frère encore à l’école primaire, touchait 800 £ par mois au titre de l’allocation britannique Universal Credit.",
+    "v2.text": "À Kingston, dans le sud-ouest de Londres, Vlad, un Ukrainien de 17 ans, et sa mère Tetiana se rendaient toutes les deux ou trois semaines à la banque alimentaire pour faire une partie de leurs courses. « Les prix de la nourriture ici sont presque deux fois plus élevés qu’en Ukraine, alors on veut économiser un peu en venant ici », expliquait-il à The Independent en octobre 2022. Sa famille, dont son petit frère encore à l’école primaire, touchait 800 £ par mois au titre de l’allocation britannique Universal Credit.",
     "c3.title": "Dépenses régionales",
     "c3.sub": "Dépense hebdomadaire en aliments et boissons sans alcool par personne",
     "c3.spend": "Dépense hebdomadaire (£)",
@@ -132,8 +132,8 @@
     "f.dates": "<strong>Gouvernement britannique</strong><br><a href=\"https://www.gov.uk/government/speeches/pm-address-to-the-nation-on-coronavirus-23-march-2020\" target=\"_blank\" rel=\"noopener\">Déclaration du Premier ministre, 23 mars 2020</a> · <a href=\"https://www.gov.uk/government/speeches/pm-statement-to-the-house-of-commons-on-ukraine-24-february-2022\" target=\"_blank\" rel=\"noopener\">Déclaration du Premier ministre sur l’Ukraine, 24 février 2022</a>",
     "f.reading": "Lectures complémentaires / documents sources",
     "f.r1": "<a href=\"https://www.womensregionalconsortiumni.org.uk/wp-content/uploads/2023/06/Quotes-from-Focus-Group-Research-on-Womens-Experiences-of-the-Cost-of-Living-Crisis.pdf\" target=\"_blank\" rel=\"noopener\">Women’s Regional Consortium</a> / juin 2023",
-    "f.r2": "The Independent / octobre 2022",
-    "f.r3": "The Guardian / décembre 2023",
+    "f.r2": "<a href=\"https://www.the-independent.com/news/uk/home-news/ukrainian-refugees-food-banks-inflation-b2206727.html\" target=\"_blank\" rel=\"noopener\">The Independent</a> / octobre 2022",
+    "f.r3": "<a href=\"https://www.theguardian.com/uk-news/2023/dec/22/the-food-diaries-how-people-are-navigating-the-uks-cost-of-living-crisis\" target=\"_blank\" rel=\"noopener\">The Guardian</a> / décembre 2023",
     "f.note": "Un projet personnel de data-journalisme de DAGBA Happy, écrit à la manière d’un article économie de Punch. Concept éditorial indépendant, ni publié par Punch ni affilié à ce journal.",
     "f.top": "Haut de page ↑"
   };
