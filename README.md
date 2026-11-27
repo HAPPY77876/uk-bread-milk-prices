@@ -1,6 +1,6 @@
 # Guide du code – SAÉ 303.2
 
-Pour l’oral et pour la partie « explication du code » du document de démarche. Projet : article de data-journalisme sur le prix du pain et du lait au Royaume-Uni, site one-page en HTML/CSS/JS.
+Mes notes pour l’oral et pour la partie « explication du code » de ma démarche. Projet : article de data-journalisme sur le prix du pain et du lait au Royaume-Uni, site one-page en HTML/CSS/JS.
 
 ## 0. Ce que demande le syllabus
 
@@ -9,7 +9,7 @@ Pour l’oral et pour la partie « explication du code » du document de démarc
 - **Dans la démarche** (5 pages maximum hors annexes) : explication du processus de codage et du code, justification de l’IDE, justification et explication de la procédure de tests, justification du respect des bonnes pratiques.
 - **Niveaux** : notés sur un visuel (ici la carte Leaflet + GSAP, niveaux 1 à 4).
 
-Il n’y a donc pas de fichier de documentation séparé à rendre : ce guide sert à préparer l’oral, et les sections 8 et 9 sont prêtes à adapter dans la démarche.
+Le syllabus ne demande donc pas de fichier de documentation séparé : ce document me sert à préparer l’oral, et les sections 8 et 9 alimentent la partie « explication du code » de ma démarche.
 
 ## 1. Vue d’ensemble
 
@@ -53,14 +53,14 @@ Dans les visuels 2 et 4, les barres et les points sont des éléments HTML dont 
 
 **Couleur d’une région** (`couleur`) : cinq classes de largeur égale entre le minimum et le maximum des valeurs (`Math.floor((v − min) / (max − min) × 5)`), palette de cinq rouges. En mode « écart », la valeur est la dépense moins la moyenne britannique.
 
-**À signaler honnêtement** : le syllabus dit « une des deux librairies » ; je vérifie avec Mme Debroux que Leaflet + GSAP compte bien pour le niveau 4.
+**À confirmer** : le syllabus dit « une des deux librairies » ; je vérifie avec Mme Debroux que Leaflet + GSAP compte bien pour le niveau 4.
 
-### Démonstration de 2 minutes pour l’oral
+### Ma démonstration de 2 minutes pour l’oral
 
-1. Survol d’une région : contour noir et nom (niveau 1). Clic : popup, zoom, fiche animée, contour noir qui reste.
-2. Bouton « Weekly spend / Gap » : la carte se recolore sans recharger la page (niveau 2). Boutons de zoom : la carte s’envole vers la région.
-3. « Show the gap » : GSAP pilote la carte pendant 10 secondes environ (niveau 4, GSAP → Leaflet).
-4. Ouvrir `map.js` sur `surChaqueRegion`, puis `animations.js` sur `lancerHistoire`, et montrer l’appel dans l’autre fichier.
+1. Je survole une région : contour noir et nom (niveau 1). Je clique : popup, zoom, fiche animée, et le contour noir reste.
+2. J’utilise le bouton « Weekly spend / Gap » : la carte se recolore sans recharger la page (niveau 2). Avec les boutons de zoom, la carte s’envole vers la région.
+3. Je lance « Show the gap » : GSAP pilote la carte pendant 10 secondes environ (niveau 4, GSAP → Leaflet).
+4. J’ouvre `map.js` sur `surChaqueRegion`, puis `animations.js` sur `lancerHistoire`, et je montre l’appel dans l’autre fichier.
 
 ## 4. Programmation événementielle
 
@@ -87,7 +87,7 @@ Dans les visuels 2 et 4, les barres et les points sont des éléments HTML dont 
 | `prefers-reduced-motion` : pas d’animation si l’utilisateur la refuse | `animations.js` (fonction `duree`), CSS |
 | CSS : variables dans `:root`, sections numérotées, responsive à 960 px et 760 px | `style.css` |
 
-**Limite connue** (à dire si on vous la demande) : `map.js` et `animations.js` sont des scripts classiques qui partagent des variables globales (`valeurs`, `couchesGeo`…). C’est simple pour un projet one-page, mais avec plus de temps j’utiliserais des modules ES (`import` / `export`) pour que chaque fichier déclare ce qu’il expose.
+**Limite connue** : `map.js` et `animations.js` sont des scripts classiques qui partagent des variables globales (`valeurs`, `couchesGeo`…). C’est simple pour un projet one-page, mais avec plus de temps j’utiliserais des modules ES (`import` / `export`) pour que chaque fichier déclare ce qu’il expose.
 
 ## 6. La traduction EN/FR (`i18n.js`)
 
@@ -97,9 +97,9 @@ Dans les visuels 2 et 4, les barres et les points sont des éléments HTML dont 
 - Le choix est gardé dans `localStorage` (clé `sae303-lang`).
 - Le site rendu reste **en anglais par défaut**, comme le demande le syllabus ; le français est un plus.
 
-## 7. Procédure de tests (à exécuter vous-même avant l’oral)
+## 7. Procédure de tests
 
-Ouvrir `http://localhost/sae303/` (pas le fichier directement : `fetch` a besoin d’un serveur), console ouverte avec F12.
+J’ouvre `http://localhost/sae303/` (pas le fichier directement : `fetch` a besoin d’un serveur), avec la console ouverte (F12).
 
 | # | Test | Résultat attendu | Fait |
 | --- | --- | --- | --- |
@@ -119,13 +119,13 @@ Ouvrir `http://localhost/sae303/` (pas le fichier directement : `fetch` a besoin
 | 14 | Validateur HTML du W3C et Lighthouse (accessibilité) | Noter les résultats et corriger ce qui est signalé | ☐ |
 | 15 | Chrome puis Firefox | Même comportement | ☐ |
 
-## 8. IDE et outils (à compléter par vous)
+## 8. IDE et outils
 
-- **IDE** : \[À COMPLÉTER : VS Code, ou autre\] et pourquoi (coloration, auto-complétion, extension Live Server, prévisualisation, Git intégré).
+- **IDE** : \[À COMPLÉTER : mon éditeur\] et pourquoi je l’ai choisi (coloration, auto-complétion, extension Live Server, prévisualisation, Git intégré).
 - **Serveur local** : XAMPP, parce que `fetch` ne marche pas depuis un fichier ouvert directement.
-- **Navigateur** : outils de développement (console, onglet Réseau, mode responsive, émulation du mouvement réduit).
+- **Navigateur** : j’utilise les outils de développement (console, onglet Réseau, mode responsive, émulation du mouvement réduit).
 - **Versions** : Git et GitHub pour garder l’historique ; mise en ligne avec Vercel.
-- **Assistance** : indiquez clairement dans la démarche les outils utilisés, y compris une IA, selon les règles de votre IUT.
+- **Assistance** : j’ai utilisé Claude (assistant IA) pour m’aider sur le code, les données et la rédaction ; je le déclare dans la démarche, comme l’exigent les règles de l’IUT.
 
 ## 9. Texte à adapter pour la démarche (explication du code, environ 300 mots)
 
@@ -136,20 +136,6 @@ Ouvrir `http://localhost/sae303/` (pas le fichier directement : `fetch` a besoin
 > J’ai appliqué les bonnes pratiques de programmation événementielle : aucun gestionnaire dans le HTML, des écouteurs d’événements, un événement personnalisé pour la langue, un `IntersectionObserver` pour déclencher l’animation à l’entrée dans l’écran. Le code est découpé en petites fonctions aux noms explicites, commenté en français, avec `"use strict"` et des fonctions auto-appelées pour éviter les variables globales. Je privilégie `textContent` à `innerHTML` pour éviter l’injection de HTML, et je prévois des solutions de secours (GSAP absent, données non chargées).
 >
 > Côté accessibilité, j’ai utilisé du HTML sémantique, `aria-pressed`, `aria-label`, `aria-live`, des textes cachés pour les lecteurs d’écran, des contrastes vérifiés et le respect de `prefers-reduced-motion`. J’ai testé le site avec une procédure en quinze points (voir tableau en annexe) : fonctionnement de chaque interaction, clavier seul, mobile, mouvement réduit, absence d’une librairie, validation W3C et Lighthouse, Chrome et Firefox. \[À COMPLÉTER : IDE utilisé et justification.\]
-
-## 10. Questions probables à l’oral
-
-1. **Pourquoi Leaflet et GSAP ?** Leaflet pour une carte interactive sans fond de tuiles (seules les régions sont dessinées) ; GSAP pour animer la fiche et piloter la séquence, et pour le niveau 4.
-2. **Comment les données arrivent-elles dans la carte ?** `fetch` charge `regions.json` et `itl1.geojson` ; `L.geoJSON` dessine une couche par région et appelle `surChaqueRegion` pour chacune.
-3. **Pourquoi la fonction `normaliser` ?** Le tableur écrit `Yorks_&_Humber` et l’ONS écrit `Yorkshire and The Humber` : on ramène tout à la même forme pour relier les données au contour.
-4. **Comment la couleur est-elle choisie ?** Cinq classes de même largeur entre le minimum et le maximum (fonction `couleur`) ; en mode écart, on soustrait la moyenne britannique.
-5. **Comment GSAP fait-il « compter » le montant ?** On anime la propriété `valeur` d’un objet JavaScript ; à chaque image, `onUpdate` écrit la valeur arrondie dans le HTML.
-6. **Que se passe-t-il si GSAP ne se charge pas ?** `typeof gsap === "undefined"` : la fiche s’affiche sans animation et le bouton « Show the gap » est désactivé.
-7. **Pourquoi `textContent` et pas `innerHTML` ?** `textContent` ne peut pas exécuter de HTML injecté : plus sûr pour tout ce qui vient des données.
-8. **À quoi servent les fonctions auto-appelées (IIFE) ?** Garder les variables d’un graphique privées pour ne pas polluer l’espace global.
-9. **Comment marche le bouton EN/FR ?** Section 6 : dictionnaire, `data-i18n`, événement `langchange`.
-10. **Qu’amélioreriez-vous ?** Passer aux modules ES pour `map.js` et `animations.js`, et ajouter des tests automatisés.
-11. **Comment avez-vous pensé l’accessibilité ?** Section 5 : sémantique, ARIA, clavier, contrastes, mouvement réduit, phrases pour lecteurs d’écran.
 
 ## Sources du code
 
