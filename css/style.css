@@ -326,52 +326,6 @@ button:hover, button:focus-visible { background: var(--accent); border-color: va
   .is-visible .dumbbell-bar, .is-visible .dumbbell-dot { animation: none; }
 }
 
-/* ---------- 12b. Graphe 2 : barres groupées (prix du petit-déjeuner) ---------- */
-.prices [hidden] { display: none; }
-.prices-control { margin-bottom: 18px; }
-.chart--prices { --label: 118px; --gap: 14px; --rise: 62px; --pad: 56px; }
-.chart--prices .chart-head { margin-bottom: 12px; }
-.prices-legend { display: flex; justify-content: flex-end; gap: 18px; margin: 0 0 6px; font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.06em; text-transform: uppercase; }
-.prices-key { display: inline-flex; align-items: center; gap: 8px; }
-.prices-swatch { display: inline-block; width: 10px; height: 10px; background: var(--text); }
-.prices-swatch--2025 { background: var(--accent); }
-
-.prices-list { list-style: none; margin: 0; padding: 0; }
-.prices-row { display: grid; grid-template-columns: var(--label) minmax(0, 1fr) var(--rise); align-items: center; column-gap: var(--gap); padding: 14px 0; }
-.prices-row + .prices-row { border-top: 1px solid var(--line); }
-.prices-row--total { border-top: 2px solid var(--text) !important; }
-.prices-label { display: flex; flex-direction: column; line-height: 1.2; }
-.prices-name { font-family: var(--font-title); font-size: 1.05rem; font-weight: 800; letter-spacing: -0.03em; text-transform: uppercase; }
-.prices-unit { margin-top: 4px; font-family: var(--font-mono); font-size: 0.64rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
-
-.prices-bars { display: flex; flex-direction: column; gap: 6px; padding-right: var(--pad); }
-.prices-bar { position: relative; height: 24px; }
-.prices-fill { display: block; width: var(--w); height: 100%; background: var(--text); }
-.prices-bar--2025 .prices-fill { background: var(--accent); }
-.prices-value {
-  position: absolute; top: 50%; left: calc(var(--w) + 8px); transform: translateY(-50%); white-space: nowrap;
-  font-family: var(--font-title); font-size: 1rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1;
-}
-.prices-bar--2025 .prices-value { color: var(--accent-dark); }
-.prices-rise { text-align: right; font-family: var(--font-title); font-size: 1.05rem; font-weight: 800; letter-spacing: -0.03em; color: var(--accent-dark); }
-
-.prices-axis { position: relative; height: 24px; margin: 0 calc(var(--rise) + var(--gap) + var(--pad)) 0 calc(var(--label) + var(--gap)); border-top: 1px solid var(--text); }
-.prices-tick { position: absolute; top: 6px; transform: translateX(-50%); font-family: var(--font-mono); font-size: 0.64rem; color: var(--muted); }
-.prices-tick::before { content: ""; position: absolute; left: 50%; top: -7px; height: 6px; border-left: 1px solid var(--text); }
-.prices-tick:first-child { transform: none; }
-.prices-tick:first-child::before { left: 0; }
-.chart-key { margin: 14px 0 0; color: var(--muted); font-size: 0.72rem; line-height: 1.5; }
-
-/* Sans JavaScript ou hors écran, les barres sont déjà à leur longueur finale */
-@keyframes prices-grow { from { width: 0; } }
-@keyframes prices-move { from { left: 8px; } }
-.is-visible .prices-fill { animation: prices-grow 0.9s ease-out; }
-.is-visible .prices-value { animation: prices-move 0.9s ease-out; }
-
-@media (prefers-reduced-motion: reduce) {
-  .is-visible .prices-fill, .is-visible .prices-value { animation: none; }
-}
-
 /* ---------- 13. Pied de page ---------- */
 .site-footer { background: #000; color: #fff; }
 .site-footer-inner { max-width: 1240px; margin: 0 auto; padding: 56px var(--gap) 40px; }
@@ -404,11 +358,6 @@ button:hover, button:focus-visible { background: var(--accent); border-color: va
   .chart-wrap { height: 320px; }
   .chart-head { flex-direction: column; gap: 0; }
   .receipts { flex-direction: column; }
-  .chart--prices { --pad: 48px; }
-  .prices-row { grid-template-columns: 1fr auto; row-gap: 10px; }
-  .prices-bars { grid-column: 1 / -1; grid-row: 2; }
-  .prices-rise { grid-column: 2; grid-row: 1; }
-  .prices-axis { margin: 0 var(--pad) 0 0; }
   .dumbbell-row { grid-template-columns: 1fr; gap: 0; min-height: 0; padding-top: 12px; }
   .dumbbell-label { flex-direction: row; align-items: baseline; gap: 12px; }
   .dumbbell-axis { margin-left: 0; }

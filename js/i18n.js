@@ -59,20 +59,13 @@
     "ctl.period": "Période",
     "ctl.all": "Tout",
     "ctl.show": "Afficher",
-    "ctl.view": "Vue",
-    "v.receipts": "Tickets de caisse",
-    "v.chart": "Graphique",
-    "c2b.title": "47 pence de plus pour le même petit-déjeuner",
-    "c2b.sub": "Prix moyen au Royaume-Uni d’une pinte de lait et d’un pain complet tranché de 800 g, janvier 2019 et janvier 2025",
-    "c2b.key": "Lecture : les barres sombres montrent janvier 2019, les barres rouges janvier 2025 ; le pourcentage à droite est la hausse entre les deux dates. L’axe part de zéro.",
-    "c2b.aria": "Graphique en barres comparant le prix moyen du lait, du pain et des deux ensemble en janvier 2019 et en janvier 2025",
     "ctl.change": "Variation annuelle (%)",
     "ctl.index": "Indice des prix",
     "ctl.moments": "Moments clés",
     "c1.source": "Source : Office for National Statistics, <a href=\"https://www.ons.gov.uk/economy/inflationandpriceindices/datasets/consumerpriceinflation\" target=\"_blank\" rel=\"noopener\">Consumer Price Inflation</a>, octobre 2026 (tableau 38, indice des prix à la consommation des produits alimentaires et boissons non alcoolisées). L’ONS précise que ces chiffres sont destinés à des fins d’analyse uniquement.",
 
     "h2.receipt": "Ce qui a changé sur le ticket de caisse",
-    "p.receipt": "Le prix du lait a grimpé plus vite que celui du pain. Une pinte de lait pasteurisé est passée de 44 pence en janvier 2019 à 70 pence en mars 2023. En janvier 2025, elle était redescendue à 65 pence, soit près de 48 % de plus qu’en janvier 2019. Sur ces six années, un pain complet tranché de 800 grammes est passé de 1,08 £ à 1,34 £, en hausse de 24 %. Basculez entre les deux tickets de caisse et un graphique en barres ci-dessous pour voir ce que ce petit-déjeuner coûtait en janvier 2019 et en janvier 2025.",
+    "p.receipt": "Le prix du lait a grimpé plus vite que celui du pain. Une pinte de lait pasteurisé est passée de 44 pence en janvier 2019 à 70 pence en mars 2023. En janvier 2025, elle était redescendue à 65 pence, soit près de 48 % de plus qu’en janvier 2019. Sur ces six années, un pain complet tranché de 800 grammes est passé de 1,08 £ à 1,34 £, en hausse de 24 %. Les deux tickets de caisse ci-dessous montrent ce que ce petit-déjeuner coûtait en janvier 2019 et en janvier 2025.",
     "c2.sr": "Graphe 2 : deux tickets de caisse, janvier 2019 et janvier 2025, avec une pinte de lait, un pain complet de 800 g et le total. Le total augmente de 47 pence.",
     "c2.aria19": "Ticket de caisse, janvier 2019",
     "c2.aria25": "Ticket de caisse, janvier 2025",
@@ -167,16 +160,7 @@
       "db.highShort": "Higher-income",
       "db.diff": "difference",
       "db.sr": "{label}: {low} bought {a} g, {high} bought {b} g, a difference of {d} g.",
-      "db.loading": "Loading the chart…",
-      "pr.milk": "Milk",
-      "pr.milk.unit": "1 pint",
-      "pr.bread": "Bread",
-      "pr.bread.unit": "800g wholemeal",
-      "pr.total": "Both items",
-      "pr.total.unit": "Milk + bread",
-      "pr.y19": "January 2019",
-      "pr.y25": "January 2025",
-      "pr.sr": "{label}: {a} in January 2019, {b} in January 2025, up {p}."
+      "db.loading": "Loading the chart…"
     },
     fr: {
       months: ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."],
@@ -205,16 +189,7 @@
       "db.highShort": "Revenus plus élevés",
       "db.diff": "écart",
       "db.sr": "{label} : {low} : {a} g ; {high} : {b} g ; écart de {d} g.",
-      "db.loading": "Chargement du graphique…",
-      "pr.milk": "Lait",
-      "pr.milk.unit": "1 pinte",
-      "pr.bread": "Pain",
-      "pr.bread.unit": "complet, 800 g",
-      "pr.total": "Les deux",
-      "pr.total.unit": "Lait + pain",
-      "pr.y19": "Janvier 2019",
-      "pr.y25": "Janvier 2025",
-      "pr.sr": "{label} : {a} en janvier 2019, {b} en janvier 2025, soit {p} de plus."
+      "db.loading": "Chargement du graphique…"
     }
   };
 
